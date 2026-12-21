@@ -10,27 +10,27 @@ $result = mysqli_query($conn, "SELECT * FROM kuliner_salatiga ORDER BY id ASC");
     <title>Data Kuliner — Peta Rasa Salatiga</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="style.css?v=5">
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
 
 <nav class="navbar navbar-expand-md navbar-dark navbar-hijau sticky-top">
     <div class="container">
         <a class="navbar-brand fw-bold" href="index.php">
             <i class="bi bi-shop"></i> Peta Rasa Salatiga
         </a>
-        <div class="navbar-nav flex-row gap-3 ms-auto">
-            <a class="nav-link" href="index.php">Beranda</a>
-            <a class="nav-link" href="peta.php">Peta Interaktif</a>
-            <a class="nav-link active" href="tabel.php">Data Kuliner</a>
+        <div class="navbar-nav flex-row gap-2 ms-auto">
+            <a class="nav-link px-2" href="index.php">Beranda</a>
+            <a class="nav-link px-2" href="peta.php">Peta Interaktif</a>
+            <a class="nav-link active px-2" href="tabel.php">Data Kuliner</a>
         </div>
     </div>
 </nav>
 
-<div class="container my-4">
+<main class="container my-4">
     <div class="d-flex justify-content-between align-items-center mb-3">
         <div>
-            <h1 class="h4 fw-bold mb-0">Data Kuliner Kota Salatiga</h1>
+            <h1 class="h4 fw-bold text-utama mb-0">Data Kuliner Kota Salatiga</h1>
             <small class="text-muted">Daftar destinasi kuliner legendaris Kota Salatiga</small>
         </div>
         <button class="btn btn-utama btn-sm" data-bs-toggle="modal" data-bs-target="#modalTambah">
@@ -38,9 +38,9 @@ $result = mysqli_query($conn, "SELECT * FROM kuliner_salatiga ORDER BY id ASC");
         </button>
     </div>
 
-    <div class="bg-white border rounded table-responsive">
-        <table class="table table-hover align-middle mb-0 small">
-            <thead class="table-light">
+    <div class="kartu-hijau rounded table-responsive">
+        <table class="table table-hover tabel-hijau align-middle mb-0 small">
+            <thead>
                 <tr>
                     <th>No</th><th>Nama Kuliner</th><th>Kategori</th><th>Menu Andalan</th>
                     <th>Kecamatan</th><th>Alamat</th><th>Jam Buka</th><th>Latitude</th><th>Longitude</th><th>Aksi</th>
@@ -87,15 +87,15 @@ $result = mysqli_query($conn, "SELECT * FROM kuliner_salatiga ORDER BY id ASC");
             </tbody>
         </table>
     </div>
-</div>
+</main>
 
 <!-- Modal Tambah Data -->
 <div class="modal fade" id="modalTambah" tabindex="-1">
     <div class="modal-dialog">
-        <form action="tambah.php" method="POST" class="modal-content">
-            <div class="modal-header">
+        <form action="tambah.php" method="POST" class="modal-content kartu-hijau overflow-hidden">
+            <div class="modal-header hero-hijau">
                 <h5 class="modal-title fs-6 fw-bold">Tambah Lokasi Kuliner</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
                 <div class="mb-2">
@@ -142,7 +142,7 @@ $result = mysqli_query($conn, "SELECT * FROM kuliner_salatiga ORDER BY id ASC");
                     </div>
                 </div>
             </div>
-            <div class="modal-footer">
+            <div class="modal-footer border-success-subtle">
                 <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Batal</button>
                 <button type="submit" class="btn btn-utama btn-sm">Simpan</button>
             </div>
@@ -153,11 +153,11 @@ $result = mysqli_query($conn, "SELECT * FROM kuliner_salatiga ORDER BY id ASC");
 <!-- Modal Edit Data -->
 <div class="modal fade" id="modalEdit" tabindex="-1">
     <div class="modal-dialog">
-        <form action="edit.php" method="POST" class="modal-content">
+        <form action="edit.php" method="POST" class="modal-content kartu-hijau overflow-hidden">
             <input type="hidden" name="id" id="edit-id">
-            <div class="modal-header">
+            <div class="modal-header hero-hijau">
                 <h5 class="modal-title fs-6 fw-bold">Edit Lokasi Kuliner</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
                 <div class="mb-2">
@@ -206,7 +206,7 @@ $result = mysqli_query($conn, "SELECT * FROM kuliner_salatiga ORDER BY id ASC");
                     </div>
                 </div>
             </div>
-            <div class="modal-footer">
+            <div class="modal-footer border-success-subtle">
                 <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Batal</button>
                 <button type="submit" class="btn btn-utama btn-sm">Simpan Perubahan</button>
             </div>
@@ -214,8 +214,8 @@ $result = mysqli_query($conn, "SELECT * FROM kuliner_salatiga ORDER BY id ASC");
     </div>
 </div>
 
-<footer class="bg-white border-top py-3 mt-5 text-center small text-muted">
-    Peta Rasa Salatiga &middot; WebGIS Wisata Kuliner Kota Salatiga
+<footer class="footer-hijau py-3 mt-auto text-center small">
+    Peta Rasa Salatiga &middot; Peta Kuliner Legendaris Kota Salatiga
 </footer>
 
 <script>
