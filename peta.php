@@ -20,7 +20,7 @@ while ($row = mysqli_fetch_assoc($result)) {
 <body>
 
 <nav class="navbar navbar-expand-md navbar-dark navbar-hijau sticky-top">
-    <div class="container-fluid px-3">
+    <div class="container">
         <a class="navbar-brand fw-bold" href="index.php">
             <i class="bi bi-shop"></i> Peta Rasa Salatiga
         </a>
